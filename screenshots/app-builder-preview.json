@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Seminole — Unconquered Historical & Archival Encyclopedia",
+      "hasCanvas": false,
+      "bodyTextLen": 43910,
+      "bodyTextHash": "ea692052d4dda9a48225bc57df70fd4d02d58f3011e22e7f1ae750e8a978d548",
+      "bodyTextPrefix": "Skip to article SEMINOLE Unconquered Historical & Archival Encyc",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Seminole — Unconquered Historical & Archival Encyclopedia",
+      "hasCanvas": false,
+      "bodyTextLen": 43010,
+      "bodyTextHash": "86d6310a4e84940618268162efe4bf587d2ec31d2fc1a56844a6da87d6953a26",
+      "bodyTextPrefix": "Skip to article Contents SEMINOLE Unconquered Historical & Archi",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seminole — Historical & Cultural Encyclopedia</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-burgundy: #4a0416;
+      --bg-burgundy-dark: #2a010c;
+      --glass-burgundy: rgba(38, 2, 11, 0.88);
+      --sem-black: #0d0d0d;
+      --sem-red: #e0062c;
+      --sem-yellow: #ffd60a;
+      --sem-white: #ffffff;
+      --neon-red: 0 0 8px #ff1e42, 0 0 20px #e0062c;
+      --neon-yellow: 0 0 8px #ffe45e, 0 0 20px #ffd60a;
+      --neon-white: 0 0 8px #ffffff, 0 0 18px rgba(255, 255, 255, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 18%, #680821 0%, var(--bg-burgundy) 52%, var(--bg-burgundy-dark) 100%);
+      color: var(--sem-white);
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.04em;
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Neon Native American Symbolism Layer */
+    .neon-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .neon-symbol {
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      fill: none;
+      stroke-width: 3;
+      opacity: 0.28;
+      animation: neonFloat 9s ease-in-out infinite alternate;
+    }
+
+    .sym-1 { top: 8%; left: 3%; stroke: var(--sem-yellow); filter: drop-shadow(0 0 10px var(--sem-yellow)); }
+    .sym-2 { top: 45%; right: 4%; stroke: var(--sem-red); filter: drop-shadow(0 0 12px var(--sem-red)); animation-delay: 2s; }
+    .sym-3 { bottom: 6%; left: 10%; stroke: var(--sem-white); filter: drop-shadow(0 0 10px var(--sem-white)); animation-delay: 4s; }
+    .sym-4 { top: 14%; right: 24%; width: 170px; height: 170px; stroke: var(--sem-yellow); filter: drop-shadow(0 0 12px var(--sem-red)); animation-delay: 1s; }
+    .sym-5 { bottom: 18%; right: 18%; width: 210px; height: 150px; stroke: var(--sem-red); filter: drop-shadow(0 0 10px var(--sem-yellow)); animation-delay: 3s; }
+
+    @keyframes neonFloat {
+      0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.22; }
+      100% { transform: translateY(-18px) rotate(7deg) scale(1.06); opacity: 0.42; }
+    }
+
+    /* Seminole Patchwork Ribbon */
+    .patchwork-ribbon {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--sem-black) 0px, var(--sem-black) 25px,
+        var(--sem-red) 25px, var(--sem-red) 50px,
+        var(--sem-yellow) 50px, var(--sem-yellow) 75px,
+        var(--sem-white) 75px, var(--sem-white) 100px
+      );
+      box-shadow: 0 0 14px var(--sem-yellow);
+      position: relative;
+      z-index: 60;
+    }
+
+    /* Header */
+    .wiki-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.85rem 2rem;
+      background: rgba(13, 13, 13, 0.94);
+      border-bottom: 3px solid var(--sem-yellow);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .emblem-3d {
+      display: flex;
+      flex-direction: column;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--sem-white);
+      box-shadow: var(--neon-yellow);
+      transform: perspective(200px) rotateY(-14deg);
+    }
+
+    .emblem-3d span { flex: 1; }
+    .band-black { background: var(--sem-black); }
+    .band-red { background: var(--sem-red); }
+    .band-yellow { background: var(--sem-yellow); }
+    .band-white { background: var(--sem-white); }
+
+    .site-brand { display: flex; flex-direction: column; }
+    .brand-main { font-size: 1.5rem; color: var(--sem-white); text-shadow: var(--neon-red); }
+    .brand-sub { font-size: 0.78rem; color: var(--sem-yellow); letter-spacing: 0.12em; }
+
+    .topbar-right { display: flex; gap: 0.75rem; align-items: center; }
+
+    #wikiSearch {
+      background: var(--bg-burgundy-dark);
+      border: 2px solid var(--sem-red);
+      color: var(--sem-white);
+      font-family: 'Anton', sans-serif;
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      width: 240px;
+    }
+
+    #wikiSearch::placeholder { color: rgba(255, 255, 255, 0.65); }
+
+    .btn-3d {
+      background: var(--sem-red);
+      color: var(--sem-white);
+      border: 2px solid var(--sem-yellow);
+      font-family: 'Anton', sans-serif;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--sem-black);
+    }
+
+    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sem-black); }
+
+    /* Main Container */
+    .wiki-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 1.75rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 275px 1fr;
+      gap: 1.75rem;
+    }
+
+    /* Sidebar TOC */
+    .sidebar-card {
+      background: var(--glass-burgundy);
+      border: 2px solid var(--sem-yellow);
+      border-left: 6px solid var(--sem-red);
+      padding: 1.2rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+      position: sticky;
+      top: 85px;
+      max-height: calc(100vh - 105px);
+      overflow-y: auto;
+    }
+
+    .toc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--sem-white);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .toc-header h3 { font-size: 1.15rem; color: var(--sem-yellow); }
+
+    .btn-mini {
+      background: var(--sem-black);
+      color: var(--sem-white);
+      border: 1px solid var(--sem-yellow);
+      font-family: 'Anton', sans-serif;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+
+    .toc-list { list-style: none; font-size: 0.92rem; }
+    .toc-list li { margin-bottom: 0.42rem; }
+    .toc-list ul { list-style: none; padding-left: 1rem; border-left: 1px dashed rgba(255, 214, 10, 0.5); margin-top: 0.25rem; }
+    .toc-list a { color: var(--sem-white); text-decoration: none; }
+    .toc-list a:hover { color: var(--sem-yellow); text-shadow: var(--neon-yellow); }
+    .caret { cursor: pointer; color: var(--sem-yellow); display: inline-block; width: 14px; }
+
+    /* Main Article */
+    .wiki-article {
+      background: var(--glass-burgundy);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 2rem 2.25rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+    }
+
+    .article-header {
+      border-bottom: 3px solid var(--sem-yellow);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .article-header h1 {
+      font-size: 2.7rem;
+      color: var(--sem-white);
+      text-shadow: 3px 3px 0 var(--sem-black), var(--neon-red);
+    }
+
+    .article-tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+    .tab { font-size: 0.86rem; padding: 0.25rem 0.75rem; background: var(--sem-black); border: 1px solid var(--sem-yellow); }
+    .tab.active { background: var(--sem-red); border-color: var(--sem-white); }
+
+    .hatnote {
+      font-size: 0.92rem;
+      color: var(--sem-yellow);
+      background: rgba(13, 13, 13, 0.7);
+      padding: 0.55rem 0.9rem;
+      border-left: 4px solid var(--sem-white);
+      margin-bottom: 1.5rem;
+    }
+
+    /* Infobox */
+    .wiki-infobox {
+      float: right;
+      width: 330px;
+      margin: 0 0 1.5rem 1.75rem;
+      background: var(--sem-black);
+      border: 2px solid var(--sem-yellow);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85), var(--neon-red);
+      padding: 1rem;
+    }
+
+    .infobox-title {
+      background: var(--sem-red);
+      color: var(--sem-white);
+      text-align: center;
+      font-size: 1.3rem;
+      padding: 0.45rem;
+      border: 1px solid var(--sem-white);
+    }
+
+    .infobox-subtitle { text-align: center; font-size: 0.88rem; color: var(--sem-yellow); padding: 0.35rem 0; }
+
+    .infobox-stripes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 8px;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--sem-white);
+    }
+
+    .s-black { background: var(--sem-black); }
+    .s-red { background: var(--sem-red); }
+    .s-yellow { background: var(--sem-yellow); }
+    .s-white { background: var(--sem-white); }
+
+    .infobox-img img { width: 100%; height: auto; border: 2px solid var(--sem-white); display: block; }
+    .infobox-img figcaption {
+      font-size: 0.82rem;
+      background: var(--bg-burgundy-dark);
+      padding: 0.5rem;
+      margin-top: 0.35rem;
+      border-left: 3px solid var(--sem-yellow);
+    }
+
+    .infobox-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.86rem; }
+    .infobox-table th, .infobox-table td { border-top: 1px solid rgba(255, 255, 255, 0.25); padding: 0.45rem 0.35rem; text-align: left; vertical-align: top; }
+    .infobox-table th { color: var(--sem-yellow); width: 34%; }
+
+    /* Sections & Links */
+    .content-block { margin-bottom: 2.1rem; scroll-margin-top: 90px; }
+    .content-block h2 {
+      font-size: 1.7rem;
+      color: var(--sem-white);
+      border-bottom: 2px solid var(--sem-red);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.9rem;
+      text-shadow: 2px 2px 0 var(--sem-black);
+    }
+
+    .content-block h3 {
+      font-size: 1.32rem;
+      color: var(--sem-yellow);
+      border-left: 4px solid var(--sem-red);
+      padding-left: 0.65rem;
+      margin: 1.25rem 0 0.65rem;
+    }
+
+    .content-block h4 {
+      font-size: 1.15rem;
+      color: var(--sem-white);

@@ -3,311 +3,217 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Seminole — Historical & Cultural Encyclopedia</title>
+  <title>Seminole — Historical &amp; Cultural Encyclopedia</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --bg-burgundy: #4a0416;
-      --bg-burgundy-dark: #2a010c;
-      --glass-burgundy: rgba(38, 2, 11, 0.88);
-      --sem-black: #0d0d0d;
-      --sem-red: #e0062c;
-      --sem-yellow: #ffd60a;
-      --sem-white: #ffffff;
-      --neon-red: 0 0 8px #ff1e42, 0 0 20px #e0062c;
-      --neon-yellow: 0 0 8px #ffe45e, 0 0 20px #ffd60a;
-      --neon-white: 0 0 8px #ffffff, 0 0 18px rgba(255, 255, 255, 0.75);
-    }
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <!-- Neon Seminole & Native American Symbolism Background Canvas -->
+  <div class="neon-bg-layer" aria-hidden="true">
+    <!-- Four Directions / Medicine Wheel -->
+    <svg class="neon-symbol sym-1" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" />
+      <circle cx="60" cy="60" r="14" />
+      <line x1="60" y1="10" x2="60" y2="110" />
+      <line x1="10" y1="60" x2="110" y2="60" />
+    </svg>
 
-    html {
-      scroll-behavior: smooth;
-    }
+    <!-- Seminole Patchwork Fire Diamond -->
+    <svg class="neon-symbol sym-2" viewBox="0 0 120 120">
+      <polygon points="60,10 110,60 60,110 10,60" />
+      <polygon points="60,28 92,60 60,92 28,60" />
+      <polygon points="60,46 74,60 60,74 46,60" />
+    </svg>
 
-    body {
-      background: radial-gradient(circle at 18% 18%, #680821 0%, var(--bg-burgundy) 52%, var(--bg-burgundy-dark) 100%);
-      color: var(--sem-white);
-      font-family: 'Anton', sans-serif;
-      letter-spacing: 0.04em;
-      line-height: 1.65;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
+    <!-- Crossed Arrows / Protection & Alliance -->
+    <svg class="neon-symbol sym-3" viewBox="0 0 120 120">
+      <line x1="20" y1="20" x2="100" y2="100" />
+      <polyline points="82,100 100,100 100,82" />
+      <line x1="100" y1="20" x2="20" y2="100" />
+      <polyline points="38,100 20,100 20,82" />
+    </svg>
 
-    /* Neon Native American Symbolism Layer */
-    .neon-bg-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+    <!-- Morning Star / Sunburst -->
+    <svg class="neon-symbol sym-4" viewBox="0 0 120 120">
+      <polygon points="60,8 72,44 112,44 80,68 92,106 60,82 28,106 40,68 8,44 48,44" />
+    </svg>
 
-    .neon-symbol {
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      fill: none;
-      stroke-width: 3;
-      opacity: 0.28;
-      animation: neonFloat 9s ease-in-out infinite alternate;
-    }
+    <!-- Sacred Thunderbird / Wing Motif -->
+    <svg class="neon-symbol sym-5" viewBox="0 0 140 100">
+      <polyline points="10,30 45,50 70,25 95,50 130,30" />
+      <polyline points="25,55 55,70 70,50 85,70 115,55" />
+    </svg>
+  </div>
 
-    .sym-1 { top: 8%; left: 3%; stroke: var(--sem-yellow); filter: drop-shadow(0 0 10px var(--sem-yellow)); }
-    .sym-2 { top: 45%; right: 4%; stroke: var(--sem-red); filter: drop-shadow(0 0 12px var(--sem-red)); animation-delay: 2s; }
-    .sym-3 { bottom: 6%; left: 10%; stroke: var(--sem-white); filter: drop-shadow(0 0 10px var(--sem-white)); animation-delay: 4s; }
-    .sym-4 { top: 14%; right: 24%; width: 170px; height: 170px; stroke: var(--sem-yellow); filter: drop-shadow(0 0 12px var(--sem-red)); animation-delay: 1s; }
-    .sym-5 { bottom: 18%; right: 18%; width: 210px; height: 150px; stroke: var(--sem-red); filter: drop-shadow(0 0 10px var(--sem-yellow)); animation-delay: 3s; }
+  <!-- Seminole Patchwork Top Ribbon -->
+  <div class="patchwork-ribbon"></div>
 
-    @keyframes neonFloat {
-      0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.22; }
-      100% { transform: translateY(-18px) rotate(7deg) scale(1.06); opacity: 0.42; }
-    }
+  <!-- Wikipedia-Style Header -->
+  <header class="wiki-topbar">
+    <div class="topbar-left">
+      <div class="emblem-3d" title="Seminole Tribal Colors">
+        <span class="band-black"></span>
+        <span class="band-red"></span>
+        <span class="band-yellow"></span>
+        <span class="band-white"></span>
+      </div>
+      <div class="site-brand">
+        <span class="brand-main">SEMINOLE</span>
+        <span class="brand-sub">UNCONQUERED HISTORICAL &amp; ARCHIVAL ENCYCLOPEDIA</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <input type="text" id="wikiSearch" placeholder="Filter sections or monuments..." aria-label="Filter sections" />
+      <button id="toggle3D" class="btn-3d">3D GRAPHICS: ON</button>
+    </div>
+  </header>
 
-    /* Seminole Patchwork Ribbon */
-    .patchwork-ribbon {
-      height: 10px;
-      width: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--sem-black) 0px, var(--sem-black) 25px,
-        var(--sem-red) 25px, var(--sem-red) 50px,
-        var(--sem-yellow) 50px, var(--sem-yellow) 75px,
-        var(--sem-white) 75px, var(--sem-white) 100px
-      );
-      box-shadow: 0 0 14px var(--sem-yellow);
-      position: relative;
-      z-index: 60;
-    }
+  <!-- Main 3-Column Wikipedia Layout -->
+  <div class="wiki-container">
 
-    /* Header */
-    .wiki-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 0.85rem 2rem;
-      background: rgba(13, 13, 13, 0.94);
-      border-bottom: 3px solid var(--sem-yellow);
-      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(10px);
-    }
+    <!-- Left Sidebar: Table of Contents -->
+    <aside class="wiki-sidebar">
+      <div class="sidebar-card tilt-card">
+        <div class="toc-header">
+          <h3>CONTENTS</h3>
+          <button id="tocToggleBtn" class="btn-mini">hide</button>
+        </div>
+        <nav id="tocNav">
+          <ul class="toc-list">
+            <li><a href="#top">(Top)</a></li>
+            <li><a href="#etymology"><strong>Etymology &amp; Maroon Trajectory</strong></a></li>
+            <li><a href="#british-map-timeline">1763–1775 Map &amp; Treaty Timeline</a></li>
+            <li><a href="#culture">Culture</a></li>
+            <li>
+              <span class="caret" data-target="sub-history">⌄</span> <a href="#history">History</a>
+              <ul id="sub-history">
+                <li><a href="#origins">Origins</a></li>
+                <li><a href="#1700s-1800s">1700s to early 1800s</a></li>
+                <li><a href="#seminole-wars">Seminole Wars</a></li>
+                <li><a href="#black-seminoles">Black Seminoles &amp; John Horse</a></li>
+                <li><a href="#mexico-bahamas">Black Seminoles in Mexico &amp; Bahamas</a></li>
+              </ul>
+            </li>
+            <li>
+              <span class="caret" data-target="sub-civilwar">⌄</span> <a href="#civil-war">American Civil War</a>
+              <ul id="sub-civilwar">
+                <li><a href="#post-war-20th">Post-Seminole Wars &amp; 20th Century</a></li>
+              </ul>
+            </li>
+            <li><a href="#political-org">Political and social organization</a></li>
+            <li><a href="#languages">Languages</a></li>
+            <li><a href="#ethnobotany">Ethnobotany</a></li>
+            <li><a href="#music">Music</a></li>
+            <li>
+              <span class="caret" data-target="sub-contemporary">⌄</span> <a href="#contemporary">Contemporary</a>
+              <ul id="sub-contemporary">
+                <li><a href="#religion">Religion</a></li>
+              </ul>
+            </li>
+            <li>
+              <span class="caret" data-target="sub-land">⌄</span> <a href="#land-claims">Land claims</a>
+              <ul id="sub-land">
+                <li><a href="#oklahoma-seminoles">Seminole Nation of Oklahoma</a></li>
+                <li>
+                  <a href="#florida-seminoles">Florida Seminoles &amp; Monuments</a>
+                  <ul>
+                    <li><a href="#seminole-tribe-fl">Seminole Tribe of Florida</a></li>
+                    <li><a href="#miccosukee-fl">Miccosukee Tribe of Indians of Florida</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><a href="#commerce">Commerce</a></li>
+            <li><a href="#population-history">Population history</a></li>
+            <li><a href="#archival-photos">1800s–1910 Archival Gallery</a></li>
+            <li><a href="#see-also">See also</a></li>
+            <li><a href="#notes">Notes</a></li>
+            <li><a href="#references">References</a></li>
+            <li>
+              <span class="caret" data-target="sub-further">⌄</span> <a href="#further-reading">Further reading</a>
+              <ul id="sub-further">
+                <li><a href="#primary-sources">Primary sources</a></li>
+              </ul>
+            </li>
+            <li><a href="#external-links">External links</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
+    <!-- Center Encyclopedia Article -->
+    <main class="wiki-article">
+      <div class="article-header">
+        <h1>SEMINOLE</h1>
+        <div class="article-tabs">
+          <span class="tab active">Article</span>
+          <span class="tab">University Library Sources</span>
+          <span class="tab">1800s–1910 Archives</span>
+        </div>
+      </div>
 
-    .emblem-3d {
-      display: flex;
-      flex-direction: column;
-      width: 34px;
-      height: 34px;
-      border: 2px solid var(--sem-white);
-      box-shadow: var(--neon-yellow);
-      transform: perspective(200px) rotateY(-14deg);
-    }
+      <p class="hatnote">
+        Collegiate &amp; University Press Historical Reference — Click any highlighted citation or source link to open its designated webpage.
+      </p>
 
-    .emblem-3d span { flex: 1; }
-    .band-black { background: var(--sem-black); }
-    .band-red { background: var(--sem-red); }
-    .band-yellow { background: var(--sem-yellow); }
-    .band-white { background: var(--sem-white); }
+      <!-- Wikipedia Infobox -->
+      <aside class="wiki-infobox tilt-card">
+        <div class="infobox-title">SEMINOLE PEOPLE</div>
+        <div class="infobox-subtitle"><em>Yat'siminoli • Cimarrón ("Maroon / Free People")</em></div>
+        <div class="infobox-stripes">
+          <div class="s-black"></div>
+          <div class="s-red"></div>
+          <div class="s-yellow"></div>
+          <div class="s-white"></div>
+        </div>
+        <figure class="infobox-img">
+          <img
+            src="https://floridamemory.com"
+            alt="Chief Tallahassee, Seminole headman in Polk County, 1884"
+            onerror="this.src='https://placehold.co'"
+          />
+          <figcaption>
+            Chief Tallahassee (1884), headman of ~30 Seminole families in Polk County, Florida.
+            <a href="https://floridamemory.com" target="_blank" rel="noopener" class="direct-link">Florida Memory Record RC06683 ↗</a>
+          </figcaption>
+        </figure>
+        <table class="infobox-table">
+          <tr>
+            <th>Regions</th>
+            <td>Florida, Oklahoma, Texas (Brackettville), Coahuila (Nacimiento, Mexico), Andros Island (Bahamas)</td>
+          </tr>
+          <tr>
+            <th>Languages</th>
+            <td>Maskókî (Creek), Mikasuki (Hitchiti), Afro-Seminole Creole, English</td>
+          </tr>
+          <tr>
+            <th>Key Leaders</th>
+            <td>Osceola, Abiaka (Sam Jones), Billy Bowlegs, Micanopy, John Horse, John Jefferson</td>
+          </tr>
+          <tr>
+            <th>Tribal Colors</th>
+            <td>Black (West), Red (North), Yellow (East), White (South)</td>
+          </tr>
+        </table>
+      </aside>
 
-    .site-brand { display: flex; flex-direction: column; }
-    .brand-main { font-size: 1.5rem; color: var(--sem-white); text-shadow: var(--neon-red); }
-    .brand-sub { font-size: 0.78rem; color: var(--sem-yellow); letter-spacing: 0.12em; }
+      <!-- Etymology, Maroon Trajectory & Reclassification -->
+      <section id="etymology" class="content-block">
+        <h2>Etymology, Maroon Trajectory &amp; Reclassification</h2>
+        <p>
+          The English ethnonym <strong>Seminole</strong> is directly linked to the Atlantic trajectory of the word <strong>maroon</strong> and the verb <strong>marooning</strong>, tracing a multilingual path from the sixteenth-century Spanish Caribbean into Muskogean-speaking Florida (<a href="https://etymonline.com" target="_blank" rel="noopener" class="direct-link">Online Etymology Dictionary: Seminole</a>; <a href="https://etymonline.com" target="_blank" rel="noopener" class="direct-link">Online Etymology Dictionary: Maroon</a>; <a href="https://floridapress.org" target="_blank" rel="noopener" class="direct-link">Weisman, University Press of Florida</a>).
+        </p>
 
-    .topbar-right { display: flex; gap: 0.75rem; align-items: center; }
-
-    #wikiSearch {
-      background: var(--bg-burgundy-dark);
-      border: 2px solid var(--sem-red);
-      color: var(--sem-white);
-      font-family: 'Anton', sans-serif;
-      padding: 0.45rem 0.9rem;
-      border-radius: 4px;
-      width: 240px;
-    }
-
-    #wikiSearch::placeholder { color: rgba(255, 255, 255, 0.65); }
-
-    .btn-3d {
-      background: var(--sem-red);
-      color: var(--sem-white);
-      border: 2px solid var(--sem-yellow);
-      font-family: 'Anton', sans-serif;
-      padding: 0.45rem 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 4px 0 var(--sem-black);
-    }
-
-    .btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sem-black); }
-
-    /* Main Container */
-    .wiki-container {
-      position: relative;
-      z-index: 2;
-      max-width: 1400px;
-      margin: 1.75rem auto;
-      padding: 0 1.5rem;
-      display: grid;
-      grid-template-columns: 275px 1fr;
-      gap: 1.75rem;
-    }
-
-    /* Sidebar TOC */
-    .sidebar-card {
-      background: var(--glass-burgundy);
-      border: 2px solid var(--sem-yellow);
-      border-left: 6px solid var(--sem-red);
-      padding: 1.2rem;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
-      position: sticky;
-      top: 85px;
-      max-height: calc(100vh - 105px);
-      overflow-y: auto;
-    }
-
-    .toc-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--sem-white);
-      padding-bottom: 0.4rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .toc-header h3 { font-size: 1.15rem; color: var(--sem-yellow); }
-
-    .btn-mini {
-      background: var(--sem-black);
-      color: var(--sem-white);
-      border: 1px solid var(--sem-yellow);
-      font-family: 'Anton', sans-serif;
-      padding: 2px 8px;
-      cursor: pointer;
-    }
-
-    .toc-list { list-style: none; font-size: 0.92rem; }
-    .toc-list li { margin-bottom: 0.42rem; }
-    .toc-list ul { list-style: none; padding-left: 1rem; border-left: 1px dashed rgba(255, 214, 10, 0.5); margin-top: 0.25rem; }
-    .toc-list a { color: var(--sem-white); text-decoration: none; }
-    .toc-list a:hover { color: var(--sem-yellow); text-shadow: var(--neon-yellow); }
-    .caret { cursor: pointer; color: var(--sem-yellow); display: inline-block; width: 14px; }
-
-    /* Main Article */
-    .wiki-article {
-      background: var(--glass-burgundy);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      padding: 2rem 2.25rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
-    }
-
-    .article-header {
-      border-bottom: 3px solid var(--sem-yellow);
-      margin-bottom: 0.85rem;
-      padding-bottom: 0.5rem;
-    }
-
-    .article-header h1 {
-      font-size: 2.7rem;
-      color: var(--sem-white);
-      text-shadow: 3px 3px 0 var(--sem-black), var(--neon-red);
-    }
-
-    .article-tabs { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
-    .tab { font-size: 0.86rem; padding: 0.25rem 0.75rem; background: var(--sem-black); border: 1px solid var(--sem-yellow); }
-    .tab.active { background: var(--sem-red); border-color: var(--sem-white); }
-
-    .hatnote {
-      font-size: 0.92rem;
-      color: var(--sem-yellow);
-      background: rgba(13, 13, 13, 0.7);
-      padding: 0.55rem 0.9rem;
-      border-left: 4px solid var(--sem-white);
-      margin-bottom: 1.5rem;
-    }
-
-    /* Infobox */
-    .wiki-infobox {
-      float: right;
-      width: 330px;
-      margin: 0 0 1.5rem 1.75rem;
-      background: var(--sem-black);
-      border: 2px solid var(--sem-yellow);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.85), var(--neon-red);
-      padding: 1rem;
-    }
-
-    .infobox-title {
-      background: var(--sem-red);
-      color: var(--sem-white);
-      text-align: center;
-      font-size: 1.3rem;
-      padding: 0.45rem;
-      border: 1px solid var(--sem-white);
-    }
-
-    .infobox-subtitle { text-align: center; font-size: 0.88rem; color: var(--sem-yellow); padding: 0.35rem 0; }
-
-    .infobox-stripes {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      height: 8px;
-      margin-bottom: 0.75rem;
-      border: 1px solid var(--sem-white);
-    }
-
-    .s-black { background: var(--sem-black); }
-    .s-red { background: var(--sem-red); }
-    .s-yellow { background: var(--sem-yellow); }
-    .s-white { background: var(--sem-white); }
-
-    .infobox-img img { width: 100%; height: auto; border: 2px solid var(--sem-white); display: block; }
-    .infobox-img figcaption {
-      font-size: 0.82rem;
-      background: var(--bg-burgundy-dark);
-      padding: 0.5rem;
-      margin-top: 0.35rem;
-      border-left: 3px solid var(--sem-yellow);
-    }
-
-    .infobox-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.86rem; }
-    .infobox-table th, .infobox-table td { border-top: 1px solid rgba(255, 255, 255, 0.25); padding: 0.45rem 0.35rem; text-align: left; vertical-align: top; }
-    .infobox-table th { color: var(--sem-yellow); width: 34%; }
-
-    /* Sections & Links */
-    .content-block { margin-bottom: 2.1rem; scroll-margin-top: 90px; }
-    .content-block h2 {
-      font-size: 1.7rem;
-      color: var(--sem-white);
-      border-bottom: 2px solid var(--sem-red);
-      padding-bottom: 0.3rem;
-      margin-bottom: 0.9rem;
-      text-shadow: 2px 2px 0 var(--sem-black);
-    }
-
-    .content-block h3 {
-      font-size: 1.32rem;
-      color: var(--sem-yellow);
-      border-left: 4px solid var(--sem-red);
-      padding-left: 0.65rem;
-      margin: 1.25rem 0 0.65rem;
-    }
-
-    .content-block h4 {
-      font-size: 1.15rem;
-      color: var(--sem-white);
+        <h3>Chronological Progression: From <em>Cimarrón</em> &amp; <em>Maroon</em> to <em>Seminole</em></h3>
+        <div class="table-wrapper">
+          <table class="monuments-table">
+            <thead>
+              <tr>
+                <th>Date(s)</th>
+                <th>Location</th>
+                <th>Word / Form</th>
+                <th>Dialect &amp; Meaning Shift</th>
+              </tr>

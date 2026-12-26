@@ -6,6 +6,7 @@ export type TocNode = {
 
 export const TOC: TocNode[] = [
   { id: "top", label: "(Top)" },
+  { id: "intro", label: "Intro" },
   { id: "etymology", label: "Etymology & Maroon Trajectory" },
   { id: "british-map-timeline", label: "1763–1775 Map & Treaty Timeline" },
   { id: "culture", label: "Culture" },
@@ -24,9 +25,18 @@ export const TOC: TocNode[] = [
         ],
       },
       { id: "1700s-1800s", label: "1700s to early 1800s" },
-      { id: "seminole-wars", label: "Seminole Wars" },
+      {
+        id: "seminole-wars",
+        label: "Seminole Wars",
+        children: [
+          { id: "first-seminole-war", label: "First Seminole War" },
+          { id: "second-seminole-war", label: "Second Seminole War" },
+          { id: "third-seminole-war", label: "Third Seminole War" },
+        ],
+      },
       { id: "black-seminoles", label: "Black Seminoles & John Horse" },
       { id: "mexico-bahamas", label: "Mexico & Bahamas" },
+      { id: "negro-indian-scouts", label: "Negro Indian Scouts" },
     ],
   },
   {
@@ -73,9 +83,11 @@ export const TOC: TocNode[] = [
     ],
   },
   {
-    id: "commerce",
-    label: "Commerce",
-    children: [{ id: "monuments", label: "Locations & war monuments" }],
+    id: "treaties",
+    label: "Treaties, Commerce & Monuments",
+    children: [
+      { id: "monuments", label: "Locations & war monuments" },
+    ],
   },
   { id: "population-history", label: "Population history" },
   { id: "archival-photos", label: "1800s–1910 Archival Gallery" },

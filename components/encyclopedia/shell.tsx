@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { descendantIds, flattenToc, labelFor, TOC, type TocNode } from "@/data/toc";
-import { PhotoNotice, PhotoProvider, PhotoRail } from "@/components/encyclopedia/photos";
 import { ArticleBody, type ArticleTab } from "@/components/encyclopedia/article";
 
 function collectText(id: string): string {
@@ -13,11 +12,7 @@ function collectText(id: string): string {
 }
 
 export function Encyclopedia() {
-  return (
-    <PhotoProvider>
-      <EncyclopediaFrame />
-    </PhotoProvider>
-  );
+  return <EncyclopediaFrame />;
 }
 
 function EncyclopediaFrame() {
@@ -271,12 +266,10 @@ function EncyclopediaFrame() {
           </header>
           <p className="hatnote">
             Collegiate historical reference. Choose a title in Contents to open that passage. Highlighted
-            citations open the source page. Every section can hold your own photographs.
+            citations open the source page.
           </p>
 
           {tab === "article" ? <Infobox /> : null}
-          <PhotoNotice />
-
           <ArticleBody
             query={query}
             visible={visible}
@@ -369,7 +362,6 @@ function Infobox() {
         <span className="s-yellow" />
         <span className="s-white" />
       </div>
-      <PhotoRail sectionId="infobox" />
       <table className="infobox-table">
         <tbody>
           <tr>

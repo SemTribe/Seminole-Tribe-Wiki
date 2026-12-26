@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
 import { SOURCES, type SourceKind } from "@/data/sources";
-import { PhotoRail } from "@/components/encyclopedia/photos";
 
 export function Ext({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -48,7 +47,6 @@ export function Section({
     <section id={id} className="content-block" hidden={hidden}>
       <Heading>{title}</Heading>
       {children}
-      <PhotoRail sectionId={id} />
     </section>
   );
 }

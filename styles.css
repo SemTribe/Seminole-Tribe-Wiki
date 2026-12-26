@@ -34,9 +34,16 @@
   }
 
   em {
-    font-style: normal;
+    font-style: italic;
     color: var(--color-sem-yellow);
   }
+}
+
+.wiki-article strong,
+.wiki-infobox strong,
+.content-block strong {
+  color: var(--color-sem-red);
+  font-weight: 800;
 }
 
 .skip-link {
@@ -229,16 +236,6 @@ body.graphics-off .neon-symbol {
 }
 
 #wikiSearch,
-.caption-input {
-  width: min(100%, 260px);
-  padding: 0.55rem 0.8rem;
-  border: 2px solid var(--color-sem-red);
-  border-radius: var(--radius-card);
-  background: var(--color-burgundy-deep);
-  color: var(--color-ink);
-  font-family: inherit;
-  font-size: 0.95rem;
-}
 
 #wikiSearch::placeholder {
   color: rgba(255, 255, 255, 0.62);
@@ -246,7 +243,6 @@ body.graphics-off .neon-symbol {
 
 .btn-3d,
 .menu-launch,
-.upload-btn,
 .btn-mini,
 .tab,
 .treaty-step,
@@ -370,9 +366,7 @@ body.graphics-off .neon-symbol {
 
 .caret svg,
 .menu-launch svg,
-.upload-btn svg,
-.direct-link svg,
-.photo-remove svg {
+.direct-link svg {
   width: 1rem;
   height: 1rem;
 }
@@ -689,97 +683,36 @@ body.graphics-off .neon-symbol {
   font-size: 0.92rem;
 }
 
-.photo-rail {
-  margin-top: 0.8rem;
-  padding: 0.75rem;
-  border: 1px dashed rgba(255, 214, 10, 0.7);
-  background: rgba(13, 13, 13, 0.45);
-}
-
-.photo-rail-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.45rem;
-  color: var(--color-sem-yellow);
-}
-
-.upload-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 44px;
-  padding: 0.35rem 0.7rem;
+.section-archive-photo {
+  float: right;
+  width: min(100%, 240px);
+  margin: 0.25rem 0 1rem 1.25rem;
   border: 1px solid var(--color-sem-yellow);
-  background: var(--color-sem-red);
-  color: var(--color-ink);
-}
-
-.upload-btn input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+  border-radius: var(--radius-card);
+  background: rgba(13, 13, 13, 0.72);
   overflow: hidden;
-  clip: rect(0 0 0 0);
 }
 
-.photo-empty,
-.photo-notice,
-.empty-filter {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 0.92rem;
+.section-archive-photo a {
+  display: block;
 }
 
-.photo-notice,
-.empty-filter {
-  margin-top: 0.45rem;
-  color: var(--color-sem-yellow);
-}
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 0.7rem;
-  margin: 0.4rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.photo-thumb {
+.section-archive-photo img {
   display: block;
   width: 100%;
-  padding: 0;
-  border: 2px solid var(--color-ink);
-  background: transparent;
+  height: auto;
+  object-fit: contain;
 }
 
-.photo-thumb img,
-.lightbox-card img {
-  display: block;
-  width: 100%;
-  height: 120px;
-  object-fit: cover;
-}
-
-.caption-input {
-  width: 100%;
-  margin-top: 0.35rem;
-}
-
-.photo-remove {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  margin-top: 0.25rem;
-  padding: 0.2rem 0;
-  border: 0;
-  background: transparent;
+.section-archive-photo figcaption {
+  padding: 0.6rem;
   color: var(--color-sem-yellow);
-  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
 }
+
+
 
 .lightbox {
   position: fixed;

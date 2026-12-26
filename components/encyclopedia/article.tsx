@@ -1,7 +1,6 @@
 import { ETYMOLOGY_ROWS, MONUMENTS, TREATY_STOPS } from "@/data/records";
 import { SOURCES } from "@/data/sources";
 import { Cite, Ext, Section } from "@/components/encyclopedia/widgets";
-import { PhotoRail } from "@/components/encyclopedia/photos";
 
 export type ArticleTab = "article" | "library" | "archives";
 
@@ -69,7 +68,6 @@ export function ArticleBody({
             </Ext>
           </li>
         </ul>
-        <PhotoRail sectionId="archival-photos" />
       </div>
     );
   }
@@ -85,6 +83,60 @@ export function ArticleBody({
 
   return (
     <>
+      <Section id="intro" title="Intro" hidden={!visible("intro")}>
+        <p>
+          <strong>Seminole</strong> people are a Muskogean-speaking Indigenous nation that took shape in
+          eighteenth-century Florida from Creek migrants and local Florida families. Their towns, clans,
+          trade networks, and ceremonial grounds made a distinct society even though kinship still linked
+          them to Muscogee communities. At their maximum pre-removal strength, Seminole towns and allied
+          Black Seminole settlements together numbered several thousand people; estimates vary, but
+          roughly <strong>5,000–7,000</strong> people lived in the broader Florida confederation on the eve
+          of the removal wars: about <strong>3,000–5,000</strong> Seminole people and roughly
+          <strong>800–1,500</strong> Black Seminoles. These are historical estimates, not a complete census.
+          <Cite n={[3, 4, 17]} />
+        </p>
+        <p>
+          <strong>Black Seminoles</strong>, also called <em>Estelusti</em> in Seminole usage, are people of
+          African and Indigenous ancestry whose families became politically and militarily allied with
+          Seminole towns. Some were born free, others escaped enslavement, and still others came through
+          marriage and kinship. They established independent settlements, raised cattle, interpreted,
+          negotiated, fought, and held positions of military and diplomatic authority. Their maximum
+          nineteenth-century population probably reached <strong>1,000–2,000</strong> in Florida and Indian
+          Territory at the peak, with later communities in Texas, Mexico, and the Bahamas.
+          <Cite n={[18, 36]} />
+        </p>
+        <p>
+          The <strong>Seminole-Negro Indian Scouts</strong> were a U.S. Army detachment organized mainly
+          from the Black Seminole community in Coahuila, Mexico. They entered federal service at Fort
+          Duncan and Fort Clark, Texas, in 1870–1872 and served through 1914. An estimated
+          <strong>300–500</strong> men served over the detachment’s life; the unit was not a separate tribe and is more accurately described
+          as a Black Seminole military community incorporated into the U.S. Army.
+          <Cite n={[20, 27, 28]} />
+        </p>
+        <p>
+          The larger Black Seminole freedom story began in the Atlantic Caribbean. Spanish
+          <em> cimarrones</em>, English and French <strong>maroons</strong>, and Indigenous communities
+          sheltered people escaping slavery. Caribbean maroon populations are difficult to count
+          accurately. No single Caribbean-wide census exists, and records survive unevenly. Regional
+          estimates place the largest populations in the <strong>tens of thousands</strong>, with some
+          scholars counting more than <strong>100,000</strong> people in flight or in maroon settlements
+          across Jamaica, Hispaniola, Cuba, Saint-Domingue, and smaller islands during the seventeenth
+          and eighteenth centuries. Jamaica alone included Maroon communities numbering in the
+          <strong>thousands</strong>, while other islands had bands ranging from dozens to several thousand.
+          These figures are population ranges, not a single census. <Cite n={[1, 2, 18, 40]} />
+        </p>
+        <p>
+          Forced removal carried Seminole and Black Seminole families west. After the Second and Third
+          Seminole Wars, thousands were sent through the <strong>Trail of Tears</strong> system to Indian
+          Territory in present-day Oklahoma. The Dawes Commission later placed Seminole citizens on rolls
+          and separated “Seminoles by Blood” from “Seminole Freedmen.” Jim Crow officials and the
+          reclassification campaigns associated with Walter Plecker then erased Indigenous identity from
+          many public records, changing people classified as Indian to “Negro,” “Colored,” or “Black.”
+          <em> $5 Indians</em> were fraudulent claimants who allegedly purchased official favor or witness
+          testimony rather than proving descent and community membership. <Cite n={[35, 36, 37, 40, 41]} />
+        </p>
+      </Section>
+
       <Section id="etymology" title="Etymology, Maroon Trajectory & Reclassification" hidden={!visible("etymology")}>
         <p>
           The English ethnonym <strong>Seminole</strong> follows the Atlantic path of the word{" "}
@@ -233,9 +285,8 @@ export function ArticleBody({
         </p>
         <p>
           Those expeditions also brought the earliest documented people of African descent to Florida,
-          several of whom entered Indigenous communities. Free African conquistador Juan Garrido
-          accompanied Juan Ponce de León during the April 1513 landfall on Florida’s Atlantic coast, and
-          North African explorer Estevanico landed at Tampa Bay with Pánfilo de Narváez in April 1528.{" "}
+          several of whom entered Indigenous communities. North African explorer Estevanico landed at
+          Tampa Bay with Pánfilo de Narváez in April 1528.{" "}
           <Cite n={11} /> During Hernando de Soto’s 1539–1540 march, enslaved and free Africans with the
           expedition — including men recorded as Gómez, Johan Biscayan, and Robles — escaped or remained
           in Native towns across the Southeast. <Cite n={12} />
@@ -321,21 +372,118 @@ export function ArticleBody({
 
       <Section id="seminole-wars" title="Seminole Wars" level={3} hidden={!visible("seminole-wars")}>
         <p>
-          The Second Seminole War began in December 1835 after the United States tried to enforce
-          removal. On December 28, 1835, fighters ambushed Major Francis Dade’s command on the Fort King
-          road, and Osceola’s party killed Indian agent Wiley Thompson at Fort King. The war ran until
-          1842. Coacoochee (Wild Cat), Abiaka (Sam Jones), Micanopy, Alligator, and Billy Bowlegs all led
-          in the field. Osceola was seized under a flag of truce in 1837 and died at Fort Moultrie. On
-          December 25, 1837, Seminole fighters met Zachary Taylor at Lake Okeechobee. <Cite n={[4, 21, 45]} />
-        </p>
-        <p>
-          A third war, from 1855 to 1858, ended large-scale fighting when Billy Bowlegs accepted removal.
-          About three hundred Seminoles remained in the Everglades, unconquered and outside the reservation
-          system imposed on those sent west. <Cite n={[4, 17]} />
+          The three Seminole Wars were not isolated episodes. They were stages of a federal campaign to
+          seize land and reenslave or remove Black Seminole communities. Estimates below distinguish
+          documented losses from imprecise totals: both camps often reported only combatants, while
+          civilian deaths, disease, imprisonment, starvation, and removal were omitted.
+          <Cite n={[4, 18, 21, 45]} />
         </p>
       </Section>
 
+      <Section id="first-seminole-war" title="First Seminole War (1817–1818)" level={4} hidden={!visible("first-seminole-war")}>
+        <p>
+          The fighting ranged from the Apalachicola frontier into Spanish Florida. After the U.S.
+          destruction of Prospect Bluff in 1816, clashes at Fowltown and along the Apalachicola River
+          preceded Andrew Jackson’s 1818 advance from the Georgia border toward Mikasuki towns near Lake
+          Miccosukee and Seminole settlements on the Suwannee River. Jackson’s force included U.S.
+          regulars, Georgia and Tennessee militia, Lower Creek allies, and Indigenous scouts; Seminole,
+          Mikasuki, Red Stick Creek, and Black Seminole communities resisted the invasion. Spain did not
+          provide effective military support.{" "}
+          <a href="https://ftking.org/the-three-seminole-wars/" target="_blank" rel="noopener noreferrer">
+            Fort King National Historic Landmark, “The Three Seminole Wars”
+          </a>
+          <Cite n={[4, 18, 45]} />
+        </p>
+        <div className="table-wrapper">
+          <table className="monuments-table">
+            <thead><tr><th>Date / location</th><th>Forces</th><th>Estimated deaths</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>July 27, 1816 — Prospect Bluff / Negro Fort, Apalachicola River</td><td>About 150–300 U.S. troops and gunboats; about 300–600 Black Seminole, Maroon, and Indigenous defenders.</td><td>Defenders: roughly 270 killed or missing; U.S.: fewer than 10 wounded or killed.</td><td>U.S. gunfire detonated the fort’s powder magazine; the community was destroyed and survivors dispersed.</td></tr>
+              <tr><td>November 21–23, 1817 — Fowltown, southwest Georgia</td><td>U.S. regular detachment of roughly 40–50 men; Fowltown warriors and allied families.</td><td>Several Seminoles and several U.S. soldiers killed; exact totals unknown.</td><td>U.S. attack began open war and Jackson used it to justify invasion.</td></tr>
+              <tr><td>November 30, 1817 — Scott family / Scott’s Massacre, Withlacoochee River</td><td>About 40–50 U.S. soldiers and settlers; an estimated 200–300 Seminole and Black Seminole fighters.</td><td>At least 34 U.S. soldiers and 7 civilians killed; Native losses estimated at several dozen but not reliably recorded.</td><td>Native victory; the ambush hardened federal policy toward removal and invasion.</td></tr>
+              <tr><td>March 1818 — Fort Scott, Suwannee/Bowlegs towns, and Mikasuki villages</td><td>Jackson led roughly 800–1,000 U.S. and allied troops; towns defended by Seminole, Black Seminole, and allied Creek fighters.</td><td>Exact tolls are incomplete; survivors and townsmen suffered more through destruction and enslavement than battlefield reports.</td><td>U.S. victory destroyed towns and led to seizure of Spanish posts and the Adams–Onís negotiations.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="second-seminole-war" title="Second Seminole War (1835–1842)" level={4} hidden={!visible("second-seminole-war")}>
+        <p>
+          This was the longest and costliest Seminole conflict. The U.S. campaign began around Fort King
+          (present-day Ocala) and the Fort King Road, where the Dade column was ambushed near present-day
+          Bushnell. Fighting then spread across the Withlacoochee River and Wahoo Swamp, south to Lake
+          Okeechobee and the Loxahatchee River, and later to settlements along the Caloosahatchee and the
+          Florida Keys. These widely separated battles reflected Seminole bands’ use of swamps, hammocks,
+          and dispersed camps to resist forced removal under the Treaty of Payne’s Landing. Osceola,
+          Micanopy, Abiaka, Coacoochee, Alligator, and Billy Bowlegs led at different stages.{" "}
+          <a href="https://ftking.org/the-three-seminole-wars/" target="_blank" rel="noopener noreferrer">
+            Fort King National Historic Landmark, “The Three Seminole Wars”
+          </a>{" "}
+          <Cite n={[4, 21, 42]} />
+        </p>
+        <div className="table-wrapper">
+          <table className="monuments-table">
+            <thead><tr><th>Date / location</th><th>Forces</th><th>Estimated deaths</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>December 28, 1835 — Dade Battlefield, Fort King Road</td><td>Seminole and Black Seminole force estimated at 180–300; U.S. column of 110 led by Major Francis Dade.</td><td>104 U.S. soldiers killed and 2–3 wounded escaped; Native losses unknown but probably low.</td><td>Decisive Seminole-Black Seminole victory and immediate expansion of the war.</td></tr>
+              <tr><td>December 28, 1835 — Fort King, Ocala</td><td>Osceola’s party, perhaps 6–10 fighters; Indian Agent Wiley Thompson and a small guard.</td><td>Thompson and an aide killed; no reliable Native loss count.</td><td>Assassination of the removal agent ended hopes of a quick negotiated surrender.</td></tr>
+              <tr><td>February 27, 1836 — Camp Izard / Withlacoochee River</td><td>Several hundred Seminole and Black Seminole fighters; U.S. and volunteer troops under General Duncan Clinch and later relief forces.</td><td>U.S.: at least 3 killed and 47 wounded; Native deaths unknown.</td><td>Defensive Native success; siege lifted after several days.</td></tr>
+              <tr><td>December 25, 1837 — Lake Okeechobee</td><td>About 400–700 U.S. troops under Zachary Taylor; roughly 380–420 Seminole, Black Seminole, and Miccosukee fighters led by Alligator and other chiefs.</td><td>U.S.: 26 killed and 112 wounded; Native losses estimated around 11 killed and 14 wounded, though exact figures remain disputed.</td><td>Tactical U.S. advance, but no campaign-ending surrender; Seminoles remained in the Everglades.</td></tr>
+              <tr><td>January 24, 1838 — Loxahatchee River / Jupiter Inlet</td><td>Few hundred Seminole and Black Seminole fighters; U.S. forces under General Thomas Jesup.</td><td>U.S.: 7–38 losses reported by different accounts; Native deaths unknown.</td><td>U.S. victory in one phase but the larger war continued.</td></tr>
+              <tr><td>1837–1842 — Everglades, forts, and removal routes</td><td>Army strength eventually reached several thousand; Native force was usually dispersed and much smaller.</td><td>U.S. losses from battle and disease numbered thousands; Seminole deaths and forced removals are not fully recorded.</td><td>No general surrender. The Army claimed an end to organized war in 1842 after removal and attrition.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="third-seminole-war" title="Third Seminole War (1855–1858)" level={4} hidden={!visible("third-seminole-war")}>
+        <p>
+          Also called the Billy Bowlegs War, this conflict began when U.S. surveyors entered Seminole
+          land in the Big Cypress region of southwest Florida and damaged Bowlegs’s crops. Most action
+          took the form of raids, patrols, and expeditions through Big Cypress and nearby settlements,
+          rather than large set-piece battles; fighting also reached the Manatee River and the area near
+          Fort Meade. Billy Bowlegs, Sam Jones (Abiaka), and smaller bands resisted, while federal and
+          Florida forces used military pressure and removal payments to induce departures. In 1858
+          Bowlegs’s party left from the Tampa area, but other Seminoles remained in Florida and did not
+          surrender.{" "}
+          <a href="https://ftking.org/the-three-seminole-wars/" target="_blank" rel="noopener noreferrer">
+            Fort King National Historic Landmark, “The Three Seminole Wars”
+          </a>{" "}
+          <Cite n={[4, 45]} />
+        </p>
+        <div className="table-wrapper">
+          <table className="monuments-table">
+            <thead><tr><th>Date / location</th><th>Forces</th><th>Estimated deaths</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>December 20, 1855 — Billy Bowlegs’ village / near Charlotte Harbor</td><td>About 20–25 U.S. surveyors and troops; Seminole fighters led by Billy Bowlegs.</td><td>Several surveyors killed or wounded; Native loss unknown.</td><td>Seminole attack on the survey party opened the war.</td></tr>
+              <tr><td>1855–1857 — Big Cypress, Peace River, Caloosahatchee, and Everglades</td><td>U.S. Army and Florida militia companies numbered several hundred to a few thousand seasonally; Seminole war parties were usually small bands.</td><td>Official U.S. battlefield losses were limited, but disease and expedition deaths were significant; Native civilian losses and captures went uncounted.</td><td>U.S. forces destroyed camps and supplies; Seminoles retreated to remote wetlands.</td></tr>
+              <tr><td>May–May 1858 — negotiations and removal at Fort Myers / Tampa</td><td>Billy Bowlegs, his family, and bands; U.S. commissioners and Army escorts.</td><td>No major battle death toll; families were separated and removed through coercive payments and promises.</td><td>Billy Bowlegs accepted removal; fewer than 300–400 Seminole people remained in Florida as an unconquered population.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
       <Section id="black-seminoles" title="Black Seminoles & John Horse" level={3} hidden={!visible("black-seminoles")}>
+        <figure className="section-archive-photo">
+          <a
+            href="https://a.co/d/00VNjob5"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open A Man Called Horse on Amazon"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}a-man-called-horse.jpg`}
+              alt="Book cover of A Man Called Horse: John Horse and the Black Seminole Underground Railroad"
+            />
+          </a>
+          <figcaption>
+            Glennette Tilley Turner, <em>A Man Called Horse: John Horse and the Black Seminole Underground
+            Railroad</em>. Source:{" "}
+            <a href="https://a.co/d/00VNjob5" target="_blank" rel="noopener noreferrer">
+              Amazon
+            </a>
+          </figcaption>
+        </figure>
         <p>
           A common myth in American history is that every Black person in the South was enslaved. Many
           Black Seminoles were free people. They lived in their own towns, raised cattle, farmed, carried
@@ -361,15 +509,61 @@ export function ArticleBody({
         <p>
           To protect their freedom from U.S. slave catchers and Creek raids, John Horse and Seminole chief
           Coacoochee led hundreds of Seminoles and Black Seminoles out of Indian Territory, across Texas,
-          and into Coahuila, Mexico, in 1849–1850. <Cite n={[18, 19]} /> In 1850 Mexico granted land at El
-          Moral and later at Nacimiento de los Negros near Múzquiz, in exchange for service as border
-          guards against cross-border raids. <Cite n={19} />
+          and into Coahuila, Mexico, in 1849–1850. <Cite n={[18, 19]} /> Mexico initially granted land at
+          El Moral and later authorized Nacimiento de los Negros, near Múzquiz, in exchange for military
+          service against Comanche and Apache raiders and other cross-border attacks. <Cite n={19} />
         </p>
         <p>
-          Other free Black Seminole families reached Andros Island in the Bahamas, remembered locally at
-          Red Bays. Together with Nacimiento and the later scout community at Brackettville, Texas, Andros
-          marks how far the freedom towns extended beyond Florida. <Cite n={[18, 20]} />
+          Nacimiento became a bilingual community of Black Seminole families, Indigenous Seminoles, and
+          Mexican neighbors. Families kept Muskogean kinship terms and traditions, practiced cattle
+          raising and farming, and later developed <em>Afro-Seminole Creole</em>, an English-lexifier
+          creole with Muskogean and African influences. Its scouts followed Mexico’s border missions, then
+          many crossed into Texas after the U.S. Army recruited their tracking and cavalry experience.
+          <Cite n={[18, 20, 27]} />
         </p>
+        <p>
+          Free Black Seminole families also reached Andros Island in the Bahamas. Red Bays, on Andros,
+          remembers a community formed by people who arrived from Florida and became known locally as
+          Black Seminoles or Seminole Maroons. Residents sustained fishing, sponge and shell crafts,
+          bush medicine, kinship, and oral history across the island network. Their exact origin dates,
+          routes, and population are debated, but Red Bays demonstrates that Florida freedom migration
+          continued beyond the U.S. and Mexican borders. <Cite n={[18, 20]} />
+        </p>
+      </Section>
+
+      <Section
+        id="negro-indian-scouts"
+        title="Negro Indian Scouts: history, sources, and military record"
+        level={3}
+        hidden={!visible("negro-indian-scouts")}
+      >
+        <p>
+          In 1870–1874, the U.S. Army recruited men from Nacimiento and nearby Black Seminole families
+          into the Seminole-Negro Indian Scout detachment. The unit was stationed principally at Fort
+          Duncan near Eagle Pass and Fort Clark near Brackettville, Texas. It guarded remote border posts,
+          tracked raiding parties, carried dispatches, and served in campaigns across Texas and northern
+          Mexico. <Cite n={[20, 27, 28]} />
+        </p>
+        <p>
+          Four scouts — Sergeant <strong>Isaac Payne</strong>, Trumpeter <strong>Adam Paine</strong>,
+          Sergeant <strong>Pompey Factor</strong>, and Private <strong>John Ward</strong> — received the
+          Medal of Honor for actions in 1874–1875. The detachment operated under white officers,
+          segregated pay and supply systems, and the constant threat that Texas slave and racial laws
+          could place them outside the freedom they had defended. It was one of the few U.S. units made
+          predominantly of Black Seminoles and served under the names Seminole Negro Indian Scouts and
+          Seminole-Negro Indian Scouts. <Cite n={[27, 28]} />
+        </p>
+        <h4>Library and archive sources</h4>
+        <ul className="link-stack">
+          <li><strong>Porter, Kenneth W.</strong> <em>The Black Seminoles: History of a Freedom-Seeking People.</em> Revised and edited by Alcione M. Amos and Thomas S. Senter, University Press of Florida, 1996.</li>
+          <li><strong>Mulroy, Kevin.</strong> <em>The Seminole Freedmen: A History.</em> University of Oklahoma Press, 2007.</li>
+          <li><strong>Keller, William F.</strong> <em>The Nation's Tortured Body: The Seminole-Negro Indian Scouts and the War in Texas.</em> University of Texas Press and military-history collections document Texas border service.</li>
+          <li><strong>Oklahoma Historical Society.</strong> Dawes and military records relating to Black Seminole enlistment and Indian Territory residence.</li>
+          <li><strong>National Archives.</strong> <Ext href="https://catalog.archives.gov/search?q=Seminole-Negro%20Indian%20Scouts">Seminole-Negro Indian Scout service records</Ext> and muster rolls.</li>
+          <li><strong>Internet Archive.</strong> <Ext href="https://archive.org/search?query=%22Seminole-Negro%20Indian%20Scouts%22">Searchable books and period reports</Ext>; compare editions and Army compilation claims before citation.</li>
+          <li><strong>Texas State Historical Association.</strong> <Ext href="https://www.tshaonline.org/handbook/entries/black-seminole-scouts">Black Seminole Scouts</Ext>, including Fort Duncan and Fort Clark deployment.</li>
+          <li><strong>National Park Service.</strong> <Ext href="https://www.nps.gov/articles/000/black-seminole-indian-scouts.htm">Black Seminole Indian Scouts</Ext>, campaign and Medal of Honor context.</li>
+        </ul>
       </Section>
 
       <Section
@@ -577,12 +771,27 @@ export function ArticleBody({
 
       <Section id="languages" title="Languages" hidden={!visible("languages")}>
         <p>
-          Two Indigenous languages anchor Seminole country. Maskókî, or Muscogee / Creek, is spoken among
-          many Oklahoma Seminoles and in some Florida families. Mikasuki, a Hitchiti language, is the
-          heritage language of the Miccosukee Tribe and of many Florida Seminole ceremonial families.
-          Afro-Seminole Creole, an English-lexifier creole related to Gullah, survived among Black Seminole
-          descendants in Texas, Oklahoma, and Mexico. English is now the language of government, school,
-          and trade. <Cite n={[3, 17, 18]} />
+          <strong>Seminole languages.</strong> Maskókî, or Muscogee / Creek, is spoken among Oklahoma
+          Seminoles and some Florida families. Mikasuki, a Hitchiti language, is the heritage language of
+          the Miccosukee Tribe and many Florida Seminole ceremonial families.
+        </p>
+        <p>
+          <strong>Black Seminole languages.</strong> <em>Afro-Seminole Creole</em>, an English-lexifier
+          creole with Muskogean and African influences, survived among descendants in Texas, Oklahoma,
+          Mexico, and the Bahamas. It is distinct from Gullah but historically and linguistically related
+          in the broader English-Atlantic creole world.
+        </p>
+        <p>
+          <strong>Seminole Freedmen languages.</strong> Oklahoma Freedmen families historically spoke
+          Muskogean Maskókî and, among Black Seminole communities, Afro-Seminole Creole or English.
+          English became the principal language of courts, schools, and allotment administration.
+        </p>
+        <p>
+          <strong>Caribbean maroon languages.</strong> Maroon communities in Jamaica, Hispaniola, Cuba,
+          Suriname, Saint-Domingue, and nearby islands spoke many Indigenous and African-influenced
+          languages, including Jamaican Maroon language / Maroon Creole, Antillean Creoles, Saramaccan,
+          Ndyuka, and island Spanish or English varieties. They were not one language or one people.
+          <Cite n={[3, 17, 18, 40]} />
         </p>
       </Section>
 
@@ -601,8 +810,8 @@ export function ArticleBody({
         <p>
           Stomp-dance songs are call-and-response, led by a singer and answered by the line, with women
           keeping time in turtle-shell or can shackles. Those songs belong to the ceremonial grounds, not
-          to the stage. Outside the grounds, twentieth-century families also sang Christian hymns, and
-          alligator-wrestling villages later added commercial performances for tourists. The ceremonial
+          to the stage. Outside the grounds, twentieth-century families added commercial performances
+          and tourist-village music. The ceremonial
           repertoire itself is not reproduced here. <Cite n={[3, 17]} />
         </p>
       </Section>
@@ -619,11 +828,19 @@ export function ArticleBody({
       <Section id="religion" title="Religion" level={3} hidden={!visible("religion")}>
         <p>
           Traditional religion is practiced at ceremonial grounds through the Green Corn busk, stomp
-          dance, and the authority of medicine people. Florida traditionalists and many Miccosukee families
-          kept those grounds through the twentieth century. Christian churches, including Baptist
-          congregations, are also part of community life in Oklahoma and on the Florida reservations.
-          Families often treat the grounds and the church as parallel obligations rather than as a single
-          replacement of the older religion. <Cite n={[3, 33]} />
+          dance, purification, medicine, clan obligations, and the authority of town and ceremonial
+          leaders. Florida traditionalists and many Miccosukee families kept those grounds through the
+          twentieth century and maintain them today. <strong>Christianity was never an origin religion of
+          the Seminole nation.</strong>
+        </p>
+        <p>
+          Christian churches and missions entered Seminole communities only through later colonial,
+          missionary, federal-school, reservation, and modern intermarriage systems. Christian affiliation
+          is associated with some modern and federal-recognized families, including people and families
+          enrolled through <strong>$5 Indian</strong> or other fraudulent or administrative claimant
+          systems; that association does not make Christianity Seminole origin. The Green Corn ceremony,
+          ceremonial grounds, clan obligations, stomp dance, medicine practices, and town authority remain
+          the Indigenous religious and social foundation. <Cite n={[3, 33]} />
         </p>
       </Section>
 
@@ -633,6 +850,53 @@ export function ArticleBody({
           homeland. Division of that judgment among the Seminole Nation of Oklahoma, the Seminole Tribe of
           Florida, and Florida traditionalists who were not enrolled in either government lasted until
           1990. <Cite n={[3, 4]} />
+        </p>
+        <h3>Seminole complaints</h3>
+        <p>
+          Florida Seminole complaints center on dispossession of the Everglades and northern Florida,
+          forced removal, destroyed farms and towns, broken annuity and reservation promises, drainage
+          of the wetlands, denial of homes and services, and an award that paid money instead of restoring
+          the homeland. Oklahoma Seminoles complain that the 1866 and Dawes-era systems forced cession,
+          allotment, racial partition, oil and royalty accounting disputes, and lost shared resources.
+          Reparations claims include return or compensation for stolen allotments, royalty and trust
+          access, restored language and records, adequate housing, health care, education, and economic
+          opportunity.
+        </p>
+        <h3>Black Seminole and Seminole Freedman complaints</h3>
+        <p>
+          Black Seminoles and Seminole Freedmen complain that the United States used removal and surrender
+          terms to re-enslave or claim families as property, while Creek and federal officials later
+          imposed racial enrollment lists. The Dawes Rolls divided Seminole Nation citizens into
+          “Seminoles by Blood” and “Seminole Freedmen,” breaking Article II of the 1866 treaty and
+          allowing land, inheritance, oil, and citizenship disputes to follow race instead of kinship.
+          Reparations complaints seek restored citizenship and voting rights, equal allotment and trust
+          records, protection of heirs’ property, family and genealogical records, and fair housing,
+          education, health, and economic benefits.
+        </p>
+        <p>
+          The <strong>Indian Civil Rights Act of 1968</strong>, sometimes called the Indian Bill of Rights,
+          brought constitutional protections into tribal-court and tribal-government proceedings. It did
+          not itself grant a new national land title or reverse Jim Crow reclassification. Congressional
+          housing and land programs for Native families arose through later statutes and appropriations,
+          including trust-land and Indian-housing programs.
+        </p>
+        <p>
+          Martin Luther King Jr. stated in civil-rights speeches and interviews that the nation’s promise
+          of freedom, property, jobs, housing, education, and equal citizenship had not been fulfilled for
+          Black Americans. The <em>I Have a Dream</em> speech describes that promise as a “bad check” and
+          demands economic justice and a remedy for poverty. It does not provide a documented Seminole
+          housing or land-grant proposal. King’s work and the later 1968 Indian Bill of Rights should be
+          described separately: neither one granted Seminole land, and no housing or grant should be
+          attributed to King without a primary transcript or interview. <Cite n={44} />
+        </p>
+        <p>
+          Black Creek descendants have pursued reparations and federal or tribal recognition by comparing
+          community continuity, land loss, enrollment exclusion, and Dawes-era racial partition with the
+          Seminole Freedman fight. The cases are not identical, but both confront public schools that
+          whitewashed Black Indian history, mass media that displayed only one racial or tribal image,
+          false textbook accounts, and institutional identity theft. Correcting that harm requires source
+          transparency, restoration of Black Indian records, and a choice for descendants to be
+          recognized through kinship and community rather than a federal blood fraction.
         </p>
       </Section>
 
@@ -655,9 +919,36 @@ export function ArticleBody({
       >
         <p>
           Florida’s public monuments and tribal museums mark both the war against removal and the
-          communities that never left. The entries under Commerce list the sites in chronological order.{" "}
-          <Cite n={45} />
+          communities that never left. Public names also preserve the names of Seminole leaders and of
+          officers who fought them, so a place name can document both Indigenous survival and conquest
+          propaganda. <Cite n={45} />
         </p>
+        <div className="table-wrapper">
+          <table className="monuments-table">
+            <thead><tr><th>Florida public place</th><th>Name / history</th></tr></thead>
+            <tbody>
+              <tr><td>Seminole County</td><td>County and Seminole-related regional names preserve the ethnonym rather than a formal colonial treaty.</td></tr>
+              <tr><td>Seminole, Florida</td><td>Pinellas County city named for the Seminole people.</td></tr>
+              <tr><td>Seminole State Forest</td><td>Public forest and recreation land in Lake County bearing the Seminole name.</td></tr>
+              <tr><td>Seminole State College of Florida</td><td>Public higher-education institution in Seminole County; the name reflects the county and regional identity rather than Seminole ownership.</td></tr>
+              <tr><td>Seminole County roads and parks</td><td>Public Seminole-named roads, parks, schools, and civic districts are indexed locally by county and city GIS records; they do not independently establish tribal land or sovereignty.</td></tr>
+              <tr><td>Lake Seminole</td><td>Lake and public recreation area in Jackson County, named for the Seminole people.</td></tr>
+              <tr><td>Lake Seminole Park</td><td>Pinellas County park on Lake Seminole, an explicitly public Seminole-named place.</td></tr>
+              <tr><td>Seminole Rest</td><td>National Park Service historic site at Canaveral National Seashore in New Smyrna Beach.</td></tr>
+              <tr><td>Seminole Prairie Trail and Seminole-named streets, parks, and schools</td><td>Public names appear in county and municipal inventories. They honor or use the ethnonym but do not by themselves mark Seminole title to the land.</td></tr>
+              <tr><td>Fort Lauderdale and Lauderdale Lakes</td><td>Named for Major William Lauderdale, commander of a U.S. Army fort and force that fought Seminole towns during the Second Seminole War.</td></tr>
+              <tr><td>Osceola County and Osceola Township / landmarks</td><td>Named for <strong>Osceola</strong>, a leader who rejected removal and was seized under a truce flag in 1837.</td></tr>
+              <tr><td>Dade County / Miami-Dade County and Dade Battlefield</td><td>Named for Major Francis Dade, whose column was destroyed on December 28, 1835, at the opening of the Second Seminole War.</td></tr>
+              <tr><td>Taylor County and Fort Taylor</td><td>Named for Zachary Taylor, who led U.S. forces at Lake Okeechobee and became a general and later president.</td></tr>
+              <tr><td>Fort King</td><td>Named for a fort and Indian-agency post associated with Wiley Thompson and the war of removal, not for a Seminole king.</td></tr>
+              <tr><td>Fort Brooke</td><td>Named for Colonel George Mercer Brooke, who established the Tampa post used in Seminole removal.</td></tr>
+              <tr><td>Fort Foster</td><td>Named for Brigadier General Robert J. Foster, who served in the Second Seminole War.</td></tr>
+              <tr><td>Fort Clinch</td><td>Named for General Duncan Lamont Clinch, who commanded U.S. forces at Camp Izard and in the Second Seminole War.</td></tr>
+              <tr><td>Paynes Prairie and Paynes Creek</td><td>Named for Payne, a major Alachua Seminole leader; the landscape records Indigenous cattle towns as well as later war sites.</td></tr>
+              <tr><td>Micanopy, Florida</td><td>Named for Micanopy, principal chief of the Alachua/Seminole towns during the Second Seminole War.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       <Section id="seminole-tribe-fl" title="Seminole Tribe of Florida" level={4} hidden={!visible("seminole-tribe-fl")}>
@@ -685,7 +976,7 @@ export function ArticleBody({
         </p>
       </Section>
 
-      <Section id="commerce" title="Commerce" hidden={!visible("commerce")}>
+      <Section id="treaties" title="Seminole treaties broken by the United States" hidden={!visible("treaties")}>
         <p>
           For hundreds of years the economy of the Seminole people and their Black allies has been shaped
           by farming, trade, war, and resistance to land theft. In the 1700s and early 1800s, Seminoles
@@ -696,28 +987,44 @@ export function ArticleBody({
         </p>
         <ol className="treaty-broken">
           <li>
-            The Treaty of Camp Moultrie, signed September 18, 1823, near St. Augustine, promised a large
-            reservation in central Florida and payments for twenty years. Settlers invaded the land and
-            demanded total removal.
+            <strong>Camp Moultrie / Treaty of Moultrie Creek (September 18, 1823).</strong> It created a
+            central Florida reservation and promised annuities, but settlers and federal officials
+            undermined it, invaded the reserved land, and demanded removal. <Cite n={42} />
           </li>
           <li>
-            The Treaty of Payne’s Landing, signed May 9, 1832, on the Ocklawaha River in Marion County,
-            was pressed on a small group of leaders to exchange Florida for land in the West.{" "}
+            <strong>Payne’s Landing (May 9, 1832).</strong> It was pressed on a small group and promised
+            western land after a delegation of the signers confirmed territory. The nation never gave
+            unanimous consent, and the United States used it to force removal.{" "}
             <Cite n={42} />
           </li>
           <li>
-            The Treaty of Fort Gibson, signed March 28, 1833, in present-day Oklahoma, bound seven
-            delegates to give up the Florida homeland before the rest of the nation had agreed.{" "}
+            <strong>Fort Gibson (March 28, 1833).</strong> Seven delegates selected a western tract before
+            the Seminole nation had accepted the arrangement. The agreement had no valid consent from
+            communities that remained in Florida.{" "}
             <Cite n={43} />
           </li>
           <li>
-            The Fort Dade capitulation of March 6, 1837, near the Withlacoochee River, promised that Black
-            Seminoles would remain free and keep their property if fighting stopped. Slave catchers arrived
-            anyway.
+            <strong>Fort Dade capitulation and removal surrenders (1837–1842).</strong> Truce and surrender
+            promises, including the Fort Dade agreement of March 6, 1837, were used to separate families,
+            seize Black Seminoles as property, and break terms of peace. Osceola was seized under a white
+            truce flag in 1837.
           </li>
           <li>
-            The Macomb agreement of May 1839 promised a peace zone in southwest Florida. Federal officials
-            abandoned it as settlers pushed south.
+            <strong>Macomb agreement (May 1839).</strong> General William Macomb promised a southwest
+            Florida peace zone, but federal policy and settlers did not keep the settlement, and
+            confinement of the remaining communities continued.
+          </li>
+          <li>
+            <strong>Fort Jupiter / Loxahatchee removal-era agreements (1838–1842).</strong> U.S. officers
+            repeatedly used temporary flags of truce and surrender terms to end resistance, then
+            separated Black Seminole families and shipped captives west.
+          </li>
+          <li>
+            <strong>Treaty with the Seminole, March 21, 1866.</strong> The United States imposed a
+            reconstruction treaty after the Civil War, forced cession of the Seminole reservation,
+            required a second tract purchase, and compelled railroad rights-of-way. Article II promised
+            equal citizenship and rights to African-descended Seminoles, but later allotment and
+            constitutional limits broke the equal-citizenship promise. <Cite n={[30, 31, 32]} />
           </li>
         </ol>
         <p>
@@ -820,8 +1127,7 @@ export function ArticleBody({
 
       <Section id="archival-photos" title="1800s–1910 Archival Gallery" hidden={!visible("archival-photos")}>
         <p>
-          Use the picture control in this section — and the same control on every other section — to
-          attach photographs you have the right to use. A well-known public example is the 1884 Florida
+          A well-known public example is the 1884 Florida
           Memory portrait of Chief Tallahassee, headman of about thirty Seminole families in Polk County
           (record RC06683). This encyclopedia links the archive instead of copying the photograph.{" "}
           <Cite n={49} />
@@ -853,10 +1159,6 @@ export function ArticleBody({
           <li>
             Contact-era population numbers are estimates. Milanich and Dobyns do not agree, and neither
             number is a Seminole census. Both are cited so the range stays visible.
-          </li>
-          <li>
-            Photographs you add are stored only in this browser, on this device. They are not uploaded to
-            a server. Clearing site data removes them.
           </li>
           <li>
             Highlighted source links leave this encyclopedia and open the book, archive, tribe, or treaty

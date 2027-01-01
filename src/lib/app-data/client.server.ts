@@ -278,7 +278,9 @@ function tokenIdentityKey(token: string): string {
             .digest("base64url");
         }
       }
-    } catch {}
+    } catch {
+      // The token may not be a JWT; the raw-token fingerprint below still works.
+    }
   }
   return createHash("sha256").update(token).digest("base64url");
 }

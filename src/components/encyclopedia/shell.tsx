@@ -8,7 +8,16 @@ function collectText(id: string): string {
   if (!el) return "";
   const clone = el.cloneNode(true) as HTMLElement;
   clone.querySelectorAll("[data-search-ignore]").forEach((node) => node.remove());
-  return clone.innerText.replace(/\s+/g, " ");
+  if (/^H[1-6]$/.test(el.tagName)) {
+    const level = Number(el.tagName.slice(1));
+    let sibling = el.nextElementSibling;
+    while (sibling) {
+      if (/^H[1-6]$/.test(sibling.tagName) && Number(sibling.tagName.slice(1)) <= level) break;
+      clone.append(sibling.cloneNode(true));
+      sibling = sibling.nextElementSibling;
+    }
+  }
+  return (clone.textContent ?? "").replace(/\s+/g, " ");
 }
 
 export function Encyclopedia() {
@@ -21,8 +30,8 @@ function EncyclopediaFrame() {
   const [tocOpen, setTocOpen] = useState(true);
   const [mobileToc, setMobileToc] = useState(false);
   const [activeId, setActiveId] = useState("top");
-  const [treatyIndex, setTreatyIndex] = useState(0);
   const [tab, setTab] = useState<ArticleTab>("article");
+  const [darkMode, setDarkMode] = useState(false);
   const [blobs, setBlobs] = useState<Record<string, string>>({});
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
 
@@ -33,6 +42,15 @@ function EncyclopediaFrame() {
       setGraphicsOn(false);
     }
   }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("seminole-theme");
+    setDarkMode(saved === "dark");
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("dark-wiki", darkMode);
+  }, [darkMode]);
 
   useEffect(() => {
     document.body.classList.toggle("graphics-off", !graphicsOn);
@@ -121,6 +139,14 @@ function EncyclopediaFrame() {
     });
   };
 
+  const toggleTheme = () => {
+    setDarkMode((current) => {
+      const next = !current;
+      localStorage.setItem("seminole-theme", next ? "dark" : "light");
+      return next;
+    });
+  };
+
   const blobFor = useCallback(
     (id: string) => `${labelFor(id)} ${blobs[id] ?? ""}`.toLowerCase(),
     [blobs],
@@ -193,6 +219,14 @@ function EncyclopediaFrame() {
             aria-label="Filter sections or monuments"
           />
           <button
+            className="btn-3d theme-toggle"
+            type="button"
+            aria-pressed={darkMode}
+            onClick={toggleTheme}
+          >
+            Theme: {darkMode ? "Dark" : "Light"}
+          </button>
+          <button
             id="toggle3D"
             className="btn-3d"
             type="button"
@@ -219,7 +253,7 @@ function EncyclopediaFrame() {
               </button>
             </div>
             {tocOpen ? (
-              <nav id="tocNav" aria-label="Contents">
+              <nav id="tocNav" className="toc" aria-label="Contents">
                 <ul className="toc-list">
                   {TOC.map((node) => (
                     <TocBranch
@@ -274,8 +308,6 @@ function EncyclopediaFrame() {
             query={query}
             visible={visible}
             tab={tab}
-            treatyIndex={treatyIndex}
-            onTreaty={setTreatyIndex}
           />
 
           {noHits ? (
@@ -354,6 +386,17 @@ function TocBranch({
 function Infobox() {
   return (
     <aside className="wiki-infobox tilt-card">
+      <figure className="infobox-photo">
+        <img
+          src={`${import.meta.env.BASE_URL}pc1324.jpg`}
+          alt="Seminole woman carrying a child, Florida Memory item PC1324"
+        />
+        <figcaption>
+          <a href="https://floridamemory.com/items/show/157663" target="_blank" rel="noopener noreferrer">
+            Seminole Indian and Papoose, Miami, Fla. — Florida Memory, item 157663
+          </a>
+        </figcaption>
+      </figure>
       <div className="infobox-title">Seminole people</div>
       <p className="infobox-subtitle">Yat'siminoli · Cimarrón (“wild / free people”)</p>
       <div className="infobox-stripes" aria-hidden="true">

@@ -423,7 +423,9 @@ export function normalizeHeadContext(ctx = {}) {
     ctx.site !== undefined ? ctx.site : snapshotOgIdentity(cwd).site,
     cwd,
   );
-  const appName = resolveOgTitle(site, ctx.appName ?? DEFAULT_APP_NAME, ctx.host ?? "");
+  const appName =
+    String(ctx.appName ?? "").trim() ||
+    resolveOgTitle(site, DEFAULT_APP_NAME, ctx.host ?? "");
   return {
     appName,
     projectId: ctx.projectId ?? readGrokProjectId(),
@@ -437,14 +439,17 @@ export function normalizeHeadContext(ctx = {}) {
 
 export function injectGrokPwaHead(html, ctx = {}) {
   if (typeof html !== "string") return html;
-  const { site, projectId, creator, creatorId, host, cwd } = normalizeHeadContext(ctx);
+  const { site, appName: normalizedAppName, projectId, creator, creatorId, host, cwd } =
+    normalizeHeadContext(ctx);
   const documentTitle = titleFromDocument(html);
-  const appName = resolveOgTitle(
-    site,
-    ctx.appName ?? DEFAULT_APP_NAME,
-    host,
-    documentTitle,
-  );
+  const appName =
+    String(ctx.appName ?? "").trim() ||
+    (ctx.site ? normalizedAppName : documentTitle || normalizedAppName) ||
+    resolveOgTitle(site, DEFAULT_APP_NAME, host);
+  const ogTitle = ctx.site
+    ? normalizedAppName
+    : documentTitle || String(ctx.appName ?? "").trim() || resolveOgTitle({}, DEFAULT_APP_NAME, host);
+  const headSite = ctx.site ? site : { ...site, title: ogTitle };
   let next = stripShareMetaTags(html);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
@@ -458,7 +463,7 @@ export function injectGrokPwaHead(html, ctx = {}) {
 
   next = insertAfterHeadOpen(
     next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    grokOgHeadTags({ host, appName, site: headSite, documentTitle, cwd }).join(""),
   );
 
   if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {

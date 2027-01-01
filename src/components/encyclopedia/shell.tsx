@@ -388,7 +388,7 @@ function Infobox() {
     <aside className="wiki-infobox tilt-card">
       <figure className="infobox-photo">
         <img
-          src={`${import.meta.env.BASE_URL}pc1324.jpg`}
+          src={`${import.meta.env.BASE_URL}assets/images/pc1324.jpg`}
           alt="Seminole woman carrying a child, Florida Memory item PC1324"
         />
         <figcaption>

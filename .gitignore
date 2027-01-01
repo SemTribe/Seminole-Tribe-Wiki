@@ -2,3 +2,4 @@ node_modules/
 .vercel/
 .grok/preview.log
 .grok/preview.pid
+public/assets/images/

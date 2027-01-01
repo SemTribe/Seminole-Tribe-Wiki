@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
 import { defineConfig } from "vite";
@@ -19,6 +19,41 @@ function hasGlobbedMigrations(root: string): boolean {
   } catch {
     return false;
   }
+}
+
+function publicImageAssetsPlugin(): Plugin {
+  let projectRoot = process.cwd();
+
+  const syncImages = () => {
+    const source = join(projectRoot, "assets/images");
+    if (!existsSync(source)) return;
+    const destination = join(projectRoot, "public/assets/images");
+    mkdirSync(destination, { recursive: true });
+    cpSync(source, destination, {
+      recursive: true,
+      filter: (path) => !path.endsWith(".gitkeep"),
+    });
+  };
+
+  return {
+    name: "app-builder:public-image-assets",
+    configResolved(config) {
+      projectRoot = config.root;
+    },
+    buildStart() {
+      syncImages();
+    },
+    configureServer(server) {
+      syncImages();
+      const source = join(projectRoot, "assets/images");
+      server.watcher.add(source);
+      const syncOnChange = (path: string) => {
+        if (path.startsWith(source)) syncImages();
+      };
+      server.watcher.on("add", syncOnChange);
+      server.watcher.on("change", syncOnChange);
+    },
+  };
 }
 
 /**
@@ -158,6 +193,7 @@ export default defineConfig(({ command, isPreview }) => ({
   },
   resolve: { tsconfigPaths: true },
   plugins: [
+    publicImageAssetsPlugin(),
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
     authPopupPlugin(),

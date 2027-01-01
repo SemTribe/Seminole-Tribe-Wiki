@@ -14,13 +14,13 @@ export function ArticleBody({
   tab: ArticleTab;
 }) {
   const html = useMemo(() => {
-    const withAssets = articleMarkup
-      .replaceAll('src="pc1324.jpg"', `src="${import.meta.env.BASE_URL}pc1324.jpg"`)
-      .replaceAll('src="rc08718.jpg"', `src="${import.meta.env.BASE_URL}rc08718.jpg"`)
-      .replaceAll(
-        'src="a-man-called-horse.jpg"',
-        `src="${import.meta.env.BASE_URL}a-man-called-horse.jpg"`,
-      );
+    const withAssets = articleMarkup.replaceAll(
+      'src="assets/images/',
+      `src="${import.meta.env.BASE_URL}assets/images/`,
+    ).replaceAll(
+      'href="assets/images/',
+      `href="${import.meta.env.BASE_URL}assets/images/`,
+    );
 
     return withAssets.replace(
       /<(section|h[1-6])\b([^>]*\bid="([^"]+)"[^>]*)>/g,
